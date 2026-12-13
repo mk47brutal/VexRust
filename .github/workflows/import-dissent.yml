@@ -41,11 +41,13 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          # Start from Dissent's exact source tree, not the old scaffold.
           git checkout --detach "$UPSTREAM_SHA"
           git clean -fdx
 
-          # Retain the migration record and this import workflow.
+          # Exclude upstream CI workflows because GITHUB_TOKEN cannot write
+          # workflow files. Keep application source, licenses and docs.
+          rm -rf .github/workflows
+
           git checkout "$CURRENT_SHA" -- \
             docs/MIGRATION.md \
             docs/UPSTREAM.md \
@@ -53,8 +55,6 @@ jobs:
 
           git add -A
           TREE_SHA="$(git write-tree)"
-
-          # Two parents preserve the original VEXRUST branch and Dissent history.
           IMPORT_SHA="$(printf '%s\n' "Import Dissent upstream baseline" | git commit-tree "$TREE_SHA" -p "$CURRENT_SHA" -p "$UPSTREAM_SHA")"
 
           git push origin "$IMPORT_SHA:refs/heads/migration/dissent-upstream"
