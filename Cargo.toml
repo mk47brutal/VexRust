@@ -1,22 +1,169 @@
 [workspace]
 resolver = "2"
 members = [
-    "crates/vexrust-core",
-    "crates/vexrust-server",
+    "crates/dissent-identity",
+    "crates/dissent-events",
+    "crates/dissent-net",
+    "crates/dissent-discovery",
+    "crates/dissent-core",
+    "crates/dissent-mls",
+    "crates/dissent-media",
+    "crates/dissent-files",
+    "crates/dissent-audio",
+    "crates/dissent-video",
+    "crates/svt-av1-sys",
+    "apps/seeder",
+    "apps/relay",
+    "apps/probe",
+    "apps/push-relay",
+    "apps/desktop/src-tauri",
 ]
-exclude = ["desktop/src-tauri"]
 
 [workspace.package]
-edition = "2024"
-license = "UNLICENSED"
 version = "0.1.0"
-rust-version = "1.85"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/dissent-chat/dissent"
 
 [workspace.dependencies]
+dissent-identity = { path = "crates/dissent-identity" }
+dissent-files = { path = "crates/dissent-files" }
+dissent-events = { path = "crates/dissent-events" }
+dissent-net = { path = "crates/dissent-net" }
+dissent-discovery = { path = "crates/dissent-discovery" }
+dissent-core = { path = "crates/dissent-core" }
+dissent-seeder = { path = "apps/seeder" }
+dissent-mls = { path = "crates/dissent-mls" }
+dissent-media = { path = "crates/dissent-media" }
+dissent-audio = { path = "crates/dissent-audio" }
+dissent-video = { path = "crates/dissent-video" }
+svt-av1-sys = { path = "crates/svt-av1-sys" }
+
+anyhow = "1"
+thiserror = "2"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
-tokio = { version = "1", features = ["macros", "rt-multi-thread", "net", "signal"] }
-axum = "0.8"
+postcard = { version = "1", features = ["alloc"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time", "fs"] }
 tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["env-filter"] }
-uuid = { version = "1", features = ["serde", "v4"] }
+ed25519-dalek = { version = "3", features = ["rand_core", "serde"] }
+rand = "0.10"
+proptest = "1"
+blake3 = "1"
+bip39 = "3"
+hex = "0.4"
+data-encoding = "2"
+iroh = { version = "1", features = ["unstable-net-report"] }
+rcgen = "0.14"
+noq-proto = { version = "1.4", default-features = false, features = ["rustls", "aws-lc-rs"] }
+iroh-gossip = "0.101"
+iroh-blobs = "0.103"
+# The channel type of iroh-blobs' provider events. The version and features iroh-blobs already uses.
+irpc = { version = "0.17", default-features = false, features = ["spans", "stream"] }
+# The bao encoding iroh-blobs verifies in. The same version as iroh-blobs uses, for serving linked files.
+bao-tree = { version = "0.16", default-features = false }
+iroh-mainline-address-lookup = "0.6"
+pkarr = { version = "8", default-features = false, features = ["dht", "signed_packet"] }
+url = { version = "2", features = ["serde"] }
+base64 = "0.22"
+tauri-plugin-updater = "2"
+tauri-plugin-process = "2"
+tauri-plugin-dialog = "2"
+tauri-plugin-opener = "2"
+tauri-plugin-notification = "2"
+# The recovery phrase is copied natively so it can be kept out of clipboard history and cloud sync (desktop secret_clipboard.rs).
+arboard = { version = "3.7.0", default-features = false }
+tauri-plugin-global-shortcut = "2"
+tauri-plugin-single-instance = "2"
+tauri-plugin-deep-link = "2"
+# Exact: the 3.0 line is an alpha, and 2.7.0 is the release for tauri 2. Checked against its source in the registry.
+tauri-plugin-autostart = "=2.7.0"
+# Match tauri-plugin-dialog, which uses rfd's gtk3 backend; rfd refuses gtk3 and xdg-portal together.
+rfd = { version = "0.16", default-features = false, features = ["gtk3"] }
+# prctl for the built-in Tor's death signal (Linux), and the pid checks before it starts (Linux, macOS).
+libc = "0.2"
+windows-sys = { version = "0.59", features = ["Win32_UI_WindowsAndMessaging", "Win32_Foundation", "Win32_System_Power", "Win32_System_LibraryLoader", "Win32_Networking_WinSock", "Win32_Security", "Win32_System_JobObjects", "Win32_System_Threading"] }
+# WinRT toast history, to clear the app's delivered notifications. The version tauri-winrt-notification already uses.
+windows-core = "0.62"
+windows = { version = "0.62", features = ["UI_Notifications", "Win32_Foundation", "Win32_Media_Audio", "Win32_Security", "Win32_System_Com", "Win32_System_Com_StructuredStorage", "Win32_System_Threading", "Win32_System_Variant"] }
+mime_guess = "2"
+infer = "0.22"
+cfb = "0.14"
+uuid = "1"
+xattr = "1"
+futures-lite = "2"
+n0-future = "0.3"
+negentropy = "0.5"
+unicode-security = "0.1"
+unicode-normalization = "0.1"
+unicode-segmentation = "1.12"
+idna = "1"
+hickory-resolver = { version = "0.25", features = ["tokio"] }
+clap = { version = "4", features = ["derive", "env"] }
+iroh-relay = { version = "1.4.1", features = ["server"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std"] }
+axum = "0.8"
+reqwest = { version = "0.13", features = ["json"] }
+ring = "0.17"
+windows-service = "0.8"
+openmls = { version = "0.9", features = ["draft-ietf-mls-pq-ciphersuites"] }
+openmls_rust_crypto = { version = "0.6", features = ["draft-ietf-mls-pq-ciphersuites"] }
+openmls_basic_credential = { version = "0.6", features = ["draft-ietf-mls-pq-ciphersuites"] }
+openmls_traits = { version = "0.6", features = ["draft-ietf-mls-pq-ciphersuites"] }
+str0m = { version = "0.24", default-features = false, features = ["rust-crypto"] }
+sframe = { version = "2", default-features = false, features = ["rust-crypto"] }
+argon2 = "0.6"
+chacha20poly1305 = "0.10"
+aes-gcm = "0.10"
+keyring = "4"
+zeroize = "1"
+cc = "1"
+cpal = "0.18"
+http = "1.5"
+nnnoiseless = "0.5"
+# Off-by-default spike: WebRTC APM (AEC3, NS, AGC2) as a pure-Rust port. See dissent-audio feature `sonora`.
+sonora = "0.2.0"
+ringbuf = "0.5"
+bytes = "1"
+fs4 = "1"
+# AV1 encoder: SVT-AV1 built from source. Needs git, a C compiler and nasm (see docs/design/04-calls.md).
+bindgen = "0.72"
+cmake = "0.1"
+shiguredo_cmake = "4.4"
+# H.264 fallback. The crate bundles OpenH264 source and compiles it with cc.
+openh264 = "0.9"
+openh264-sys2 = "0.9"
+rav1d = { version = "1", default-features = false, features = ["bitdepth_8"] }
+# Pure-Rust demuxers for video thumbnails: the first frame of an MP4 or MOV, and of a WebM or MKV.
+re_mp4 = "0.5"
+matroska-demuxer = "0.8"
+nokhwa = { version = "0.10", features = ["input-native", "output-threaded"] }
+xcap = "0.9"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "gif", "webp"] }
+
+[profile.dev]
+# Line tables are enough for backtraces and stepping, and they link much faster than full debuginfo.
+debug = "line-tables-only"
+
+# Dependencies run optimized in dev builds, so the crypto, QUIC and MLS code is not the slow part of
+# every test run. Workspace crates stay at opt-level 0 for quick compiles.
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.dev.package.ed25519-dalek]
+opt-level = 3
+
+[profile.dev.package.curve25519-dalek]
+opt-level = 3
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+
+[profile.dev.package.dissent-audio]
+opt-level = 2
+
+# Codec wrappers are generic code instantiated in this crate, so its tests need the optimised build.
+[profile.dev.package.dissent-video]
+opt-level = 2

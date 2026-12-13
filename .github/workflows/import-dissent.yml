@@ -1,0 +1,62 @@
+name: Import Dissent upstream
+
+on:
+  push:
+    branches:
+      - migration/dissent-upstream
+    paths:
+      - .github/workflows/import-dissent.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dissent-upstream-import
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out VEXRUST migration branch
+        uses: actions/checkout@v4
+        with:
+          ref: migration/dissent-upstream
+          fetch-depth: 0
+
+      - name: Import Dissent while preserving both histories
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          CURRENT_SHA="$(git rev-parse HEAD)"
+          git remote add dissent-upstream https://github.com/Kaakati/dissent.git
+          git fetch --no-tags dissent-upstream main
+          UPSTREAM_SHA="$(git rev-parse dissent-upstream/main)"
+
+          echo "VEXRUST migration parent: $CURRENT_SHA"
+          echo "Dissent upstream parent:  $UPSTREAM_SHA"
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git checkout --detach "$UPSTREAM_SHA"
+          git clean -fdx
+
+          # Exclude upstream CI workflows because GITHUB_TOKEN cannot write
+          # workflow files. Keep application source, licenses and docs.
+          rm -rf .github/workflows
+
+          git checkout "$CURRENT_SHA" -- \
+            docs/MIGRATION.md \
+            docs/UPSTREAM.md \
+            .github/workflows/import-dissent.yml
+
+          git add -A
+          TREE_SHA="$(git write-tree)"
+          IMPORT_SHA="$(printf '%s\n' "Import Dissent upstream baseline" | git commit-tree "$TREE_SHA" -p "$CURRENT_SHA" -p "$UPSTREAM_SHA")"
+
+          git push origin "$IMPORT_SHA:refs/heads/migration/dissent-upstream"
+          echo "Imported commit: $IMPORT_SHA"
+          echo "Dissent parent:   $UPSTREAM_SHA"
