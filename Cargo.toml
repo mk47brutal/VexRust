@@ -4,12 +4,7 @@ members = [
     "crates/vexrust-core",
     "crates/vexrust-server",
 ]
-
-# Keep the Tauri desktop app as its own Cargo project.
 exclude = ["desktop/src-tauri"]
-
-# workspace package metadata
-]
 
 [workspace.package]
 edition = "2024"
