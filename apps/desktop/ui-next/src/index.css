@@ -14,76 +14,76 @@
   color-scheme: dark;
 
   /* ---- shadcn/ui variables ---- */
-  --background: #1a1a1e; /* --chat */
-  --foreground: #dbdee1; /* --text */
-  --card: #202024; /* --panel */
-  --card-foreground: #f2f3f5; /* --text-strong */
-  --popover: #111214; /* --ink: menus and tooltips */
-  --popover-foreground: #dbdee1;
-  --primary: #d93f00; /* the accent fill under white labels: #d93f00 passes 4.5:1 with white text */
+  --background: #0d1420; /* --chat */
+  --foreground: #dce6f2; /* --text */
+  --card: #121d2c; /* --panel */
+  --card-foreground: #f3f7ff; /* --text-strong */
+  --popover: #080e17; /* --ink: menus and tooltips */
+  --popover-foreground: #dce6f2;
+  --primary: #1e65d6;
   --primary-foreground: #ffffff;
-  --secondary: #2a2b30; /* --elevated */
+  --secondary: #1a2a3d; /* --elevated */
   --secondary-foreground: #f2f3f5;
-  --muted: rgb(255 255 255 / 0.05); /* --hover */
-  --muted-foreground: #a0a6b0; /* --muted in style.css */
-  --accent: #d93f00; /* the accent fill (menu highlight, badges, selected): white text on it passes 4.5:1 */
+  --muted: rgb(121 167 221 / 0.08); /* --hover */
+  --muted-foreground: #9aabc0; /* --muted in style.css */
+  --accent: #1e65d6;
   --accent-foreground: #ffffff;
-  --destructive: #d0105a; /* --danger: a crimson-rose, apart from the orange accent under colour blindness */
+  --destructive: #c9404e; /* --danger: a crimson-rose, apart from the orange accent under colour blindness */
   --destructive-foreground: #ffffff;
-  --border: #252529;
-  --input: #222327; /* the field background; --input-border is the field edge */
-  --ring: #ff4f00; /* --focus: the brand accent, for rings and outlines (non-text, 3:1 is enough) */
-  --radius: 8px; /* --r-2; radius-sm and radius-md are 4 px and 6 px, as --r-1 and --r-3 */
+  --border: #26374b;
+  --input: #101c2b; /* the field background; --input-border is the field edge */
+  --ring: #5aa6ff; /* --focus: the brand accent, for rings and outlines (non-text, 3:1 is enough) */
+  --radius: 7px; /* --r-2; radius-sm and radius-md are 4 px and 6 px, as --r-1 and --r-3 */
 
-  --sidebar: #121214;
+  --sidebar: #09111c;
   --sidebar-foreground: #dbdee1;
-  --sidebar-primary: #d93f00;
+  --sidebar-primary: #1e65d6;
   --sidebar-primary-foreground: #ffffff;
   --sidebar-accent: rgb(255 255 255 / 0.05);
   --sidebar-accent-foreground: #f2f3f5;
-  --sidebar-border: #222225; /* --divider */
-  --sidebar-ring: #ff4f00;
+  --sidebar-border: #1c2b3d; /* --divider */
+  --sidebar-ring: #5aa6ff;
 
   /* ---- Dissent surfaces, text and states ---- */
-  --rail: #121214;
-  --chat: #1a1a1e;
-  --panel: #202024;
-  --elevated: #2a2b30;
-  --elevated-hover: #33343a;
-  --input-border: #27282b;
-  --divider: #222225;
-  --ink: #111214;
-  --hover: rgb(255 255 255 / 0.05);
-  --selected: rgb(255 255 255 / 0.09);
-  --hover-msg: rgb(0 0 0 / 0.06);
-  --border-strong: rgb(255 255 255 / 0.12);
-  --border-menu: rgb(255 255 255 / 0.08);
-  --text: #dbdee1;
-  --text-strong: #f2f3f5;
-  --faint: #6b6f78;
-  --offline: #80848e;
-  --accent-hover: #c23800; /* the fill, one step darker: 5.4:1 with white */
-  --accent-active: #b83400; /* the fill, pressed: 6.0:1 with white */
-  --accent-text: #ff8a5c; /* the accent as text on the dark surfaces: 4.5:1 or more on every one, the elevated one included */
-  --accent-tint: rgb(255 79 0 / 0.18);
-  --accent-tint-soft: rgb(255 79 0 / 0.14);
-  --brand: #ff4f00; /* the brand accent: the logo and the focus ring */
-  --danger: #d0105a;
-  --danger-hover: #b00d4c;
-  --danger-text: #ff7aa0;
-  --danger-tint: rgb(208 16 90 / 0.15);
-  --warn: #f0b232;
+  --rail: #09111c;
+  --chat: #0d1725;
+  --panel: #121f30;
+  --elevated: #1b2b40;
+  --elevated-hover: #253a53;
+  --input-border: #2a3d53;
+  --divider: #1c2b3d;
+  --ink: #080e17;
+  --hover: rgb(113 169 235 / 0.07);
+  --selected: rgb(57 137 255 / 0.16);
+  --hover-msg: rgb(102 161 232 / 0.045);
+  --border-strong: rgb(130 175 226 / 0.16);
+  --border-menu: rgb(130 175 226 / 0.12);
+  --text: #dce6f2;
+  --text-strong: #f4f8ff;
+  --faint: #70839c;
+  --offline: #8291a5;
+  --accent-hover: #1859c3;
+  --accent-active: #144da9;
+  --accent-text: #7bbaff;
+  --accent-tint: rgb(51 139 255 / 0.18);
+  --accent-tint-soft: rgb(51 139 255 / 0.12);
+  --brand: #4a9bff;
+  --danger: #c9404e;
+  --danger-hover: #ab3543;
+  --danger-text: #ff8791;
+  --danger-tint: rgb(201 64 78 / 0.15);
+  --warn: #e5b84c;
   --warn-tint: rgb(240 178 50 / 0.15);
-  --success: #23a55a;
-  --success-text: #7fdba6;
-  --success-tint: rgb(35 165 90 / 0.15);
-  --success-button: #1a7f43; --joined-button: #4f545c;
-  --link: #7cb7ff;
-  --link-hover: #a9cfff;
+  --success: #2aa876;
+  --success-text: #78ddb1;
+  --success-tint: rgb(42 168 118 / 0.15);
+  --success-button: #19784f; --joined-button: #4f545c;
+  --link: #83c7ff;
+  --link-hover: #b6ddff;
   --role-owner: #f0b232;
-  --role-admin: #ff8a72;
-  --role-mod: #7cb7ff;
-  --focus: #ff4f00;
+  --role-admin: #ff8f7a;
+  --role-mod: #83c7ff;
+  --focus: #66b3ff;
   --motion: 150ms ease-out;
   /* A themed profile (lib/profile-theme.ts checks its gradient against these two). --profile-panel is the grouped panel
      on the own-profile card, which is a surface of its own without a theme. */
@@ -118,10 +118,10 @@
   --msg-gutter: 72px; --msg-group-gap: 17px; --msg-pad: 2px; --msg-right: 48px;
 
   /* ---- radius and elevation ---- */
-  --r-1: 4px; --r-2: 8px; --r-3: 6px; --r-pill: 999px; --r-row: 8px;
-  --shadow-1: 0 2px 8px rgb(0 0 0 / 0.3);
-  --shadow-2: 0 8px 24px rgb(0 0 0 / 0.4);
-  --shadow-3: 0 16px 48px rgb(0 0 0 / 0.5);
+  --r-1: 3px; --r-2: 6px; --r-3: 5px; --r-pill: 999px; --r-row: 6px;
+  --shadow-1: 0 2px 8px rgb(0 0 0 / 0.28);
+  --shadow-2: 0 8px 24px rgb(0 0 0 / 0.36);
+  --shadow-3: 0 16px 48px rgb(0 0 0 / 0.46);
 }
 
 /* A profile with its owner's colours: the gradient, a thin border that follows it, and the surface and text tokens every
