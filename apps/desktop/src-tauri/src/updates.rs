@@ -18,7 +18,7 @@ use crate::network::IpMode;
 use crate::profile;
 
 /// The release page. A portable build can't update in place, so the user downloads the new portable zip here.
-const RELEASES_PAGE: &str = "https://github.com/Kaakati/dissent/releases/latest";
+const RELEASES_PAGE: &str = "https://github.com/mk47brutal/VexRust/releases/latest";
 
 /// Emitted when a background check finds a newer release.
 pub const EVENT_AVAILABLE: &str = "dissent://update-available";
