@@ -207,8 +207,8 @@ ol.md-list ol.md-list { list-style-type: lower-alpha; }
 .reactions { display: flex; flex-wrap: wrap; gap: var(--s-1); margin-top: var(--s-1); }
 .reaction { height: 24px; min-width: 40px; padding: 0 var(--s-2) 0 6px; display: inline-flex; align-items: center; gap: 6px; border: 1px solid transparent; border-radius: var(--r-2); background: rgb(255 255 255 / .06); color: var(--muted-foreground); font: 500 var(--fs-sm) / var(--lh-sm) var(--font); font-variant-numeric: tabular-nums; cursor: pointer; }
 .reaction:hover { background: rgb(255 255 255 / .1); border-color: var(--border-strong); color: var(--text); }
-.reaction.mine { border-color: var(--accent-text); background: rgb(255 79 0 / .12); color: var(--text-strong); }
-.reaction.mine:hover { background: rgb(255 79 0 / .2); border-color: var(--accent-text); }
+.reaction.mine { border-color: var(--accent-text); background: var(--accent-tint); color: var(--text-strong); }
+.reaction.mine:hover { background: var(--accent-tint-soft); border-color: var(--accent-text); }
 .reaction-emoji { font: 15px / 1 var(--emoji); }
 .reaction.add { min-width: 32px; padding: 0 6px; opacity: 0; }
 .reaction.add > svg { width: var(--icon-sm); height: var(--icon-sm); }
@@ -352,5 +352,30 @@ html[data-density="compact"] .skel-lines { padding-top: 0; gap: var(--s-1); }
 /* ---- mentions: a message that mentions you, or a valid @everyone, is tinted with an accent bar; a mention is a pill ---- */
 .msg.mention { background: var(--accent-tint-soft); box-shadow: inset 3px 0 0 var(--accent); }
 .mention-pill { display: inline; padding: 0 3px; border: 0; border-radius: 4px; background: var(--accent-tint-soft); color: var(--accent-text); font: inherit; font-weight: 500; cursor: pointer; }
-.mention-pill:hover { background: rgb(255 79 0 / 0.3); }
+.mention-pill:hover { background: var(--accent-tint); }
 .mention-pill:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+
+
+/* VEXRUST esports treatment: functional surfaces stay quiet; blue is reserved for active and focused controls. */
+.chat-header {
+  background: var(--panel);
+  box-shadow: inset 0 -1px 0 var(--border), inset 0 2px 0 rgb(74 155 255 / 0.10);
+}
+.icon-btn.on {
+  background: var(--accent-tint);
+  color: var(--accent-text);
+}
+.composer {
+  background: var(--panel);
+  border-color: var(--input-border);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.025);
+}
+.composer:focus-within {
+  border-color: var(--focus);
+  box-shadow: 0 0 0 2px var(--accent-tint), inset 0 1px 0 rgb(255 255 255 / 0.025);
+}
+@media (prefers-reduced-motion: reduce) {
+  .composer, .icon-btn, .rail-item::before {
+    transition: none !important;
+  }
+}
