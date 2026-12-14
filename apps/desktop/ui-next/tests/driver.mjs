@@ -2537,6 +2537,15 @@ noConsoleErrors('startup', b.consoleErrors);
 // First run: the identity screen covers the shell until the phrase is confirmed. Continue waits for the checkbox.
 const onboard = await launch({ url: `${BASE}/?firstrun`, width: 2000, height: 1333, port: 9992, profile: `${SCRATCH}/kb-profile-next-first` });
 await sleep(2500);
+// This is a genuinely fresh profile, so the disclaimer gate must be accepted before the shell
+// can boot and expose first-run onboarding. The separate disclaimer batch tests the gate itself.
+const disclaimerGate = '[role="dialog"][data-disclaimer="gate"]';
+const disclaimerContinue = `[...document.querySelectorAll('${disclaimerGate} button')].find((n) => n.textContent.trim() === 'Continue')`;
+if (await onboard.ev(`!!document.querySelector('${disclaimerGate}')`)) {
+  await onboard.ev(`document.querySelector('${disclaimerGate} [data-disclaimer-accept]').click()`);
+  await onboard.ev(`${disclaimerContinue}.click()`);
+  await sleep(1800);
+}
 const continueDisabled = () => onboard.ev(`[...document.querySelectorAll('button')].find(n => n.textContent.trim() === 'Continue')?.disabled ?? null`);
 check('E26 first run shows the identity screen', (await onboard.ev(`!!document.querySelector('[aria-label="Welcome to Dissent"]')`)) === true);
 check('E27 the recovery phrase lists 24 words', (await onboard.ev(`document.querySelectorAll('[aria-label="Recovery phrase"] li').length`)) === 24);
