@@ -11,9 +11,9 @@ export function AboutPage() {
   const version = useShell((s) => s.version);
   return (
     <div className="flex flex-col gap-s-6">
-      <Block title="Dissent">
+      <Block title="VEXRUST">
         <p className="text-body text-text-strong">{version ? `Version ${version}` : 'Version …'}</p>
-        <Hint>Free, open-source and peer-to-peer. Published under the MIT License or the Apache License 2.0, at your choice.</Hint>
+        <Hint>A gaming-first, open-source peer-to-peer community platform. Published under the MIT License or the Apache License 2.0, at your choice.</Hint>
         <UpdateReminder />
       </Block>
       <Block title="Legal">
@@ -23,7 +23,7 @@ export function AboutPage() {
             {DISCLAIMER_TITLE}
           </Button>
         </div>
-        <Hint>{`The notice you accepted when you started Dissent. Last updated ${DISCLAIMER_UPDATED}.`}</Hint>
+        <Hint>{`The notice you accepted when you started VEXRUST. Last updated ${DISCLAIMER_UPDATED}.`}</Hint>
       </Block>
     </div>
   );
