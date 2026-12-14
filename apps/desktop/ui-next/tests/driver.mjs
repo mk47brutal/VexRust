@@ -3080,13 +3080,24 @@ const alertCount = async () => (await ev(`(window.__mockAlertLog ?? []).length`)
 // The mock's owner of Riverside Makers, who posts in it: its id is the name's base32 bytes, as the mock makes them.
 const GRACE = base32Encode(new TextEncoder().encode('k3f9q2xagrace')).padEnd(52, 'a').slice(0, 52);
 
-// An owned server, for the owner's menu.
+// An owned server, for the owner's menu. The shell can take longer to hydrate on
+// slower Windows CI runners, so wait for each UI prerequisite instead of dereferencing
+// a missing element after a fixed 800 ms delay.
+const waitFor = async (expression, label, attempts = 40) => {
+  for (let i = 0; i < attempts; i++) {
+    if (await ev(expression)) return true;
+    await sleep(250);
+  }
+  throw new Error(`Timed out waiting for ${label}`);
+};
+await waitFor(`!!document.querySelector('button[aria-label="Create or join a server"]')`, 'Create or join a server button');
 await ev(`document.querySelector('button[aria-label="Create or join a server"]').click()`);
-await sleep(500);
+await waitFor(`!!document.querySelector('[role="dialog"] input[aria-label="Server Name"]')`, 'server name input');
 await ev(`(() => { const f = document.querySelector('[role="dialog"] input[aria-label="Server Name"]'); f.focus(); f.select(); })()`);
 await send('Input.insertText', { text: 'Prefs test' });
+await waitFor(`!![...document.querySelectorAll('[role="dialog"] button:not([role="tab"])')].find((b) => b.textContent.trim() === 'Create')`, 'Create server button');
 await ev(`[...document.querySelectorAll('[role="dialog"] button:not([role="tab"])')].find((b) => b.textContent.trim() === 'Create').click()`);
-await sleep(1200);
+await waitFor(`!!document.querySelector('button[aria-label="Prefs test"]')`, 'new server rail button');
 await openRailMenu('Prefs test');
 await sleep(400);
 const ownerItems = await menuNames();
