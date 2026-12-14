@@ -89,7 +89,7 @@
     width: 4px;
     height: 40px;
     border-radius: 0 4px 4px 0;
-    background: var(--text-strong);
+    background: var(--brand);
     transform: translateY(-50%) scaleY(0);
     transition: transform var(--motion);
   }
@@ -132,5 +132,21 @@ html[data-density='compact'] {
   to {
     opacity: 0;
     transform: scale(0.6);
+  }
+}
+
+
+/* VEXRUST esports treatment: a precise blue signal for the active destination, without changing navigation behaviour. */
+@layer components {
+  .app-shell {
+    background: var(--rail);
+  }
+  .rail-item.active {
+    background: var(--accent-tint-soft);
+  }
+  .rail-item.active::before {
+    width: 3px;
+    border-radius: 0 3px 3px 0;
+    box-shadow: 0 0 10px rgb(74 155 255 / 0.22);
   }
 }
