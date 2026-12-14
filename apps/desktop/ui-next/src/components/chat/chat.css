@@ -354,3 +354,28 @@ html[data-density="compact"] .skel-lines { padding-top: 0; gap: var(--s-1); }
 .mention-pill { display: inline; padding: 0 3px; border: 0; border-radius: 4px; background: var(--accent-tint-soft); color: var(--accent-text); font: inherit; font-weight: 500; cursor: pointer; }
 .mention-pill:hover { background: rgb(255 79 0 / 0.3); }
 .mention-pill:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+
+
+/* VEXRUST esports treatment: functional surfaces stay quiet; blue is reserved for active and focused controls. */
+.chat-header {
+  background: var(--panel);
+  box-shadow: inset 0 -1px 0 var(--border), inset 0 2px 0 rgb(74 155 255 / 0.10);
+}
+.icon-btn.on {
+  background: var(--accent-tint);
+  color: var(--accent-text);
+}
+.composer {
+  background: var(--panel);
+  border-color: var(--input-border);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.025);
+}
+.composer:focus-within {
+  border-color: var(--focus);
+  box-shadow: 0 0 0 2px var(--accent-tint), inset 0 1px 0 rgb(255 255 255 / 0.025);
+}
+@media (prefers-reduced-motion: reduce) {
+  .composer, .icon-btn, .rail-item::before {
+    transition: none !important;
+  }
+}
