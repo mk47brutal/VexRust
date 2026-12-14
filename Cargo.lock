@@ -2380,7 +2380,7 @@ dependencies = [
 
 [[package]]
 name = "dissent-audio"
-version = "0.1.0"
+version = "1.0.1"
 dependencies = [
  "cc",
  "cpal",
@@ -2395,7 +2395,7 @@ dependencies = [
 
 [[package]]
 name = "dissent-core"
-version = "0.1.0"
+version = "1.0.1"
 dependencies = [
  "base64 0.22.1",
  "blake3",
@@ -2432,7 +2432,7 @@ dependencies = [
 
 [[package]]
 name = "dissent-desktop"
-version = "0.1.0"
+version = "1.0.1"
 dependencies = [
  "anyhow",
  "arboard",
@@ -2470,7 +2470,7 @@ dependencies = [
 
 [[package]]
 name = "dissent-discovery"
-version = "0.1.0"
+version = "1.0.1"
 dependencies = [
  "anyhow",
  "blake3",
@@ -2492,7 +2492,7 @@ dependencies = [
 
 [[package]]
 name = "dissent-events"
-version = "0.1.0"
+version = "1.0.1"
 dependencies = [
  "blake3",
  "chacha20poly1305",
@@ -2511,7 +2511,7 @@ dependencies = [
 
 [[package]]
 name = "dissent-files"
-version = "0.1.0"
+version = "1.0.1"
 dependencies = [
  "aes-gcm 0.10.3",
  "bao-tree",
@@ -2538,7 +2538,7 @@ dependencies = [
 
 [[package]]
 name = "dissent-identity"
-version = "0.1.0"
+version = "1.0.1"
 dependencies = [
  "anyhow",
  "argon2",
@@ -2558,7 +2558,7 @@ dependencies = [
 
 [[package]]
 name = "dissent-media"
-version = "0.1.0"
+version = "1.0.1"
 dependencies = [
  "blake3",
  "dissent-identity",
@@ -2575,7 +2575,7 @@ dependencies = [
 
 [[package]]
 name = "dissent-mls"
-version = "0.1.0"
+version = "1.0.1"
 dependencies = [
  "dissent-identity",
  "openmls",
@@ -2589,7 +2589,7 @@ dependencies = [
 
 [[package]]
 name = "dissent-net"
-version = "0.1.0"
+version = "1.0.1"
 dependencies = [
  "anyhow",
  "blake3",
@@ -2621,7 +2621,7 @@ dependencies = [
 
 [[package]]
 name = "dissent-probe"
-version = "0.1.0"
+version = "1.0.1"
 dependencies = [
  "anyhow",
  "clap 4.6.7",
@@ -2639,7 +2639,7 @@ dependencies = [
 
 [[package]]
 name = "dissent-push-relay"
-version = "0.1.0"
+version = "1.0.1"
 dependencies = [
  "anyhow",
  "axum",
@@ -2660,7 +2660,7 @@ dependencies = [
 
 [[package]]
 name = "dissent-relay"
-version = "0.1.0"
+version = "1.0.1"
 dependencies = [
  "anyhow",
  "clap 4.6.7",
@@ -2681,7 +2681,7 @@ dependencies = [
 
 [[package]]
 name = "dissent-seeder"
-version = "0.1.0"
+version = "1.0.1"
 dependencies = [
  "anyhow",
  "blake3",
@@ -2701,7 +2701,7 @@ dependencies = [
 
 [[package]]
 name = "dissent-video"
-version = "0.1.0"
+version = "1.0.1"
 dependencies = [
  "image",
  "matroska-demuxer",
@@ -10045,7 +10045,7 @@ checksum = "13c2bddecc57b384dee18652358fb23172facb8a2c51ccc10d74c157bdea3292"
 
 [[package]]
 name = "svt-av1-sys"
-version = "0.1.0"
+version = "1.0.1"
 dependencies = [
  "bindgen 0.72.1",
  "cmake",
