@@ -14,7 +14,8 @@
     "test:ui": "node tests/run.mjs",
     "test:unit": "node --test tests/markdown.test.ts tests/code-highlight.test.ts tests/emoticons.test.ts tests/pictures.test.ts tests/profile-theme.test.ts",
     "preview": "vite preview",
-    "test:video-decoders": "node --test tests/video-decoders.test.mjs"
+    "test:video-decoders": "node --test tests/video-decoders.test.mjs",
+    "generate:icons": "python ../../../scripts/generate_icons.py"
   },
   "dependencies": {
     "class-variance-authority": "0.7.1",
