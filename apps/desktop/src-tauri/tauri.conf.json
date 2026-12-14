@@ -47,6 +47,10 @@
   "plugins": {
     "deep-link": {
       "desktop": { "schemes": ["dissent"] }
+    },
+    "updater": {
+      "pubkey": "",
+      "endpoints": []
     }
   }
 }
