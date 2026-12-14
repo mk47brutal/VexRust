@@ -78,7 +78,7 @@ function BannerSection() {
 }
 
 // What the pickers start on when you have no colours yet: a dark top running into the app's accent.
-const THEME_START = { primary: '#1c1d33', accent: '#d93f00' };
+const THEME_START = { primary: '#1c1d33', accent: '#1e65d6' };
 
 // The profile colours: two pickers and the card as others will see it. Nothing is published until Save, as a colour
 // input fires on every move of its pointer.
