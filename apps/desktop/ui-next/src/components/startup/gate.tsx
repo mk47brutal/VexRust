@@ -1,7 +1,7 @@
 // The screens that run before anything else starts, for a portable build: the four-option chooser on a first run, the
 // passphrase screens for a locked profile, and the link screen for a new device. Nothing opens until one of them
 // finishes, and the overlay cannot be dismissed. Ported from views/unlock.js.
-import { useState, type FormEvent, type ReactNode } from 'react';
+import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { CircleAlert } from 'lucide-react';
 import { OwlMark } from '@/components/owl-mark';
@@ -87,6 +87,11 @@ export function Callout({ warn = false, children }: { warn?: boolean; children: 
 function Chooser({ status }: { status: VaultStatus }) {
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  // The chooser is mounted in its own root before the app shell starts. Explicitly restore
+  // initial keyboard focus after mount so the first available action is ready for keyboard users.
+  useEffect(() => {
+    document.querySelector<HTMLButtonElement>('[data-choice="installed"]')?.focus();
+  }, []);
   const pick = async (choice: Choice) => {
     setError('');
     setBusy(true);
