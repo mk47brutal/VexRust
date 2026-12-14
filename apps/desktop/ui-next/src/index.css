@@ -68,9 +68,9 @@
   --accent-tint: rgb(51 139 255 / 0.18);
   --accent-tint-soft: rgb(51 139 255 / 0.12);
   --brand: #4a9bff;
-  --danger: #c9404e;
-  --danger-hover: #ab3543;
-  --danger-text: #ff8791;
+  --danger: #d0105a;
+  --danger-hover: #b80e50;
+  --danger-text: #ff7aa0;
   --danger-tint: rgb(201 64 78 / 0.15);
   --warn: #e5b84c;
   --warn-tint: rgb(240 178 50 / 0.15);
@@ -78,7 +78,7 @@
   --success-text: #78ddb1;
   --success-tint: rgb(42 168 118 / 0.15);
   --success-button: #19784f; --joined-button: #4f545c;
-  --link: #83c7ff;
+  --link: #7cb7ff;
   --link-hover: #b6ddff;
   --role-owner: #f0b232;
   --role-admin: #ff8f7a;
