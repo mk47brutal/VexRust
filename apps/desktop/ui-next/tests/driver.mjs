@@ -2596,8 +2596,9 @@ check('E37 a wrong passphrase is refused and the shell stays shut', (await locke
 await locked.close();
 
 const chooser = await launch({ url: `${BASE}/?chooser=1`, width: 2000, height: 1333, port: 9995, profile: `${SCRATCH}/kb-profile-next-chooser` });
-await sleep(2500);
-check('E38 the chooser offers four options and focuses the first', (await chooser.ev(`document.querySelectorAll('[data-choice]').length === 4 && document.activeElement?.getAttribute('data-choice') === 'installed'`)) === true);
+const chooserReady = await until(() => chooser.ev(`document.querySelectorAll('[data-choice]').length === 4 && document.activeElement?.getAttribute('data-choice') === 'installed'`), 10000);
+const chooserState = await chooser.ev(`({ choices: document.querySelectorAll('[data-choice]').length, focused: document.activeElement?.getAttribute('data-choice') ?? document.activeElement?.tagName ?? null, heading: document.querySelector('[role="dialog"] h1')?.textContent ?? null })`);
+check('E38 the chooser offers four options and focuses the first', chooserReady === true, JSON.stringify(chooserState));
 await chooser.close();
 
 
@@ -2616,7 +2617,7 @@ const pressKey = async (key, vk, modifiers) => {
   await sleep(250);
 };
 // ---- F. The server rail's order: a drag moves a server, Alt+Shift+Up and Down move the focused one, and the order survives a reload ----
-await ev(`localStorage.removeItem('dissent-mock-rail-order')`);
+await send('Storage.clearDataForOrigin', { origin: BASE, storageTypes: 'local_storage' });
 await send('Page.navigate', { url: `${BASE}/` });
 await sleep(2200);
 const RAIL = 'nav[aria-label="Servers and direct messages"]';
@@ -2650,7 +2651,7 @@ if (before.length >= 3) {
   const note = await ev(`document.querySelector('${RAIL} [role="status"]')?.textContent ?? ''`);
   check('the keyboard move is announced with its new position', note === `Moved ${second} to position 2 of ${moved.length}`, note);
   check('focus stays on the moved server', (await ev(`document.activeElement?.getAttribute('aria-label') === ${JSON.stringify(second)}`)) === true);
-  await ev(`localStorage.removeItem('dissent-mock-rail-order')`);
+  await send('Storage.clearDataForOrigin', { origin: BASE, storageTypes: 'local_storage' });
   await send('Page.navigate', { url: `${BASE}/` });
   await sleep(2200);
 }
