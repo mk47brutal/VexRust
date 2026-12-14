@@ -1,39 +1,39 @@
 <p align="center">
-  <img src="assets/icon/app_icon.svg" alt="Dissent logo" width="140">
+  <img src="assets/icon/app_icon.svg" alt="VEXRUST logo" width="140">
 </p>
 
-<h1 align="center">Dissent</h1>
+<h1 align="center">VEXRUST</h1>
 
 <p align="center"><strong>A place to talk with your communities that no company owns and nobody can switch off.</strong></p>
 
 <p align="center">
-  <a href="https://github.com/Kaakati/dissent/releases/latest"><img src="https://img.shields.io/github/v/release/Kaakati/dissent?label=release" alt="Latest release"></a>
-  <a href="https://github.com/Kaakati/dissent/actions/workflows/release.yml"><img src="https://github.com/Kaakati/dissent/actions/workflows/release.yml/badge.svg" alt="Release workflow status"></a>
+  <a href="https://github.com/mk47brutal/VexRust/releases/latest"><img src="https://img.shields.io/github/v/release/Kaakati/dissent?label=release" alt="Latest release"></a>
+  <a href="https://github.com/mk47brutal/VexRust/actions/workflows/release.yml"><img src="https://github.com/Kaakati/dissent/actions/workflows/release.yml/badge.svg" alt="Release workflow status"></a>
   <a href="#license"><img src="https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue" alt="License: MIT OR Apache-2.0"></a>
 </p>
 
 <p align="center">
 
-[![Join on Dissent][join-badge]][join]
+[![Join on VEXRUST][join-badge]][join]
 
 Have the app? Open **Join server** and paste this link: `dissent://invite/dss1pwq48a5vtxxfqgp8q23ztvvyx4wcnc7qewvpf7z3zex00sg66dnq0hf6cs.cmyq6evdjk6kl64a73qtdvqdkxhl646nu2mp3gggjhsxjbc56giq.0.gl4mkxwx4mqhyhjqhakel2j47u`
 
 </p>
 
-Dissent is a free, open-source chat app in the spirit of Discord: servers, text and voice channels, direct and group messages, voice and video calls, screen sharing and file sharing. It has no central server. Communities live on the devices of the people in them, and the app connects those people directly, end-to-end encrypted.
+VEXRUST is a free, open-source community chat app in the spirit of Discord: servers, text and voice channels, direct and group messages, voice and video calls, screen sharing and file sharing. It has no central server. Communities live on the devices of the people in them, and the app connects those people directly, end-to-end encrypted.
 
 It is written in Rust, with a desktop app built on [Tauri 2](https://tauri.app) and a React interface.
 
 <p align="center">
-  <img src="docs/screenshots/server-channels.png" alt="Dissent desktop app: a server with its channel list, the #general channel and a member's profile card" width="900">
+  <img src="docs/screenshots/server-channels.png" alt="VEXRUST desktop app: a server with its channel list, the #general channel and a member's profile card" width="900">
 </p>
 
 > [!IMPORTANT]
-> **Dissent is early-stage software and has not had a security audit.** Servers, encrypted chat, direct messages, calls and file sharing work today between people who run it, but please don't rely on it yet for anything sensitive. See [Security model](#security-model) and [Known limits](#known-limits).
+> **VEXRUST is early-stage software and has not had a security audit.** Servers, encrypted chat, direct messages, calls and file sharing work today between people who run it, but please don't rely on it yet for anything sensitive. See [Security model](#security-model) and [Known limits](#known-limits).
 
 ## Contents
 
-- [Why Dissent](#why-dissent)
+- [Why VEXRUST](#why-vexrust)
 - [How it works](#how-it-works)
 - [Features](#features)
 - [Security model](#security-model)
@@ -47,11 +47,11 @@ It is written in Rust, with a desktop app built on [Tauri 2](https://tauri.app) 
 - [License](#license)
 - [Acknowledgements](#acknowledgements)
 
-## Why Dissent
+## Why VEXRUST
 
 Most chat apps route every message through one company's servers. That company can read, lose or delete your conversations, decides the rules, can ban you or your whole community, and can shut down, change its terms or be blocked in your country.
 
-Dissent starts from a different premise: **the people in a community keep it running.** No one rents a server and no one is in charge of the whole network. If one person goes offline, everyone else keeps talking.
+VEXRUST starts from a different premise: **the people in a community keep it running.** No one rents a server and no one is in charge of the whole network. If one person goes offline, everyone else keeps talking.
 
 ## How it works
 
@@ -331,7 +331,7 @@ Bundled third-party assets: interface icons from [Lucide](https://lucide.dev) (I
 
 ## Acknowledgements
 
-Dissent stands on the work of many open-source projects, including:
+VEXRUST is built on the open-source Dissent project and stands on the work of many open-source projects, including:
 
 - [iroh](https://github.com/n0-computer/iroh), iroh-gossip and iroh-blobs: connections, relays, gossip and content-addressed transfer
 - [pkarr](https://github.com/pubky/pkarr) and the Mainline DHT: decentralized address records
