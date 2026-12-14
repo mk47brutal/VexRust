@@ -70,6 +70,9 @@ export async function launch({ url, width = 1600, height = 1000, profile, reduce
   };
   await send('Runtime.enable'); await send('Log.enable'); await send('Page.enable');
   await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false });
+  // Headless runners can inherit an OS-level reduced-motion preference. Make the default deterministic;
+  // individual checks opt into reduced motion explicitly, and callers can request it with reducedMotion.
+  await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: reducedMotion ? 'reduce' : 'no-preference' }] });
   for (let i = 0; i < 40; i++) {
     if (await ev(`!!document.querySelector('button[aria-label="Direct messages"]')`).catch(() => false)) break;
     await sleep(250);

@@ -2537,6 +2537,15 @@ noConsoleErrors('startup', b.consoleErrors);
 // First run: the identity screen covers the shell until the phrase is confirmed. Continue waits for the checkbox.
 const onboard = await launch({ url: `${BASE}/?firstrun`, width: 2000, height: 1333, port: 9992, profile: `${SCRATCH}/kb-profile-next-first` });
 await sleep(2500);
+// This is a genuinely fresh profile, so the disclaimer gate must be accepted before the shell
+// can boot and expose first-run onboarding. The separate disclaimer batch tests the gate itself.
+const disclaimerGate = '[role="dialog"][data-disclaimer="gate"]';
+const disclaimerContinue = `[...document.querySelectorAll('${disclaimerGate} button')].find((n) => n.textContent.trim() === 'Continue')`;
+if (await onboard.ev(`!!document.querySelector('${disclaimerGate}')`)) {
+  await onboard.ev(`document.querySelector('${disclaimerGate} [data-disclaimer-accept]').click()`);
+  await onboard.ev(`${disclaimerContinue}.click()`);
+  await sleep(1800);
+}
 const continueDisabled = () => onboard.ev(`[...document.querySelectorAll('button')].find(n => n.textContent.trim() === 'Continue')?.disabled ?? null`);
 check('E26 first run shows the identity screen', (await onboard.ev(`!!document.querySelector('[aria-label="Welcome to Dissent"]')`)) === true);
 check('E27 the recovery phrase lists 24 words', (await onboard.ev(`document.querySelectorAll('[aria-label="Recovery phrase"] li').length`)) === 24);
@@ -2587,8 +2596,9 @@ check('E37 a wrong passphrase is refused and the shell stays shut', (await locke
 await locked.close();
 
 const chooser = await launch({ url: `${BASE}/?chooser=1`, width: 2000, height: 1333, port: 9995, profile: `${SCRATCH}/kb-profile-next-chooser` });
-await sleep(2500);
-check('E38 the chooser offers four options and focuses the first', (await chooser.ev(`document.querySelectorAll('[data-choice]').length === 4 && document.activeElement?.getAttribute('data-choice') === 'installed'`)) === true);
+const chooserReady = await until(() => chooser.ev(`document.querySelectorAll('[data-choice]').length === 4 && document.activeElement?.getAttribute('data-choice') === 'installed'`), 10000);
+const chooserState = await chooser.ev(`({ choices: document.querySelectorAll('[data-choice]').length, focused: document.activeElement?.getAttribute('data-choice') ?? document.activeElement?.tagName ?? null, heading: document.querySelector('[role="dialog"] h1')?.textContent ?? null })`);
+check('E38 the chooser offers four options and focuses the first', chooserReady === true, JSON.stringify(chooserState));
 await chooser.close();
 
 
@@ -2607,7 +2617,7 @@ const pressKey = async (key, vk, modifiers) => {
   await sleep(250);
 };
 // ---- F. The server rail's order: a drag moves a server, Alt+Shift+Up and Down move the focused one, and the order survives a reload ----
-await ev(`localStorage.removeItem('dissent-mock-rail-order')`);
+await send('Storage.clearDataForOrigin', { origin: BASE, storageTypes: 'local_storage' });
 await send('Page.navigate', { url: `${BASE}/` });
 await sleep(2200);
 const RAIL = 'nav[aria-label="Servers and direct messages"]';
@@ -2641,7 +2651,7 @@ if (before.length >= 3) {
   const note = await ev(`document.querySelector('${RAIL} [role="status"]')?.textContent ?? ''`);
   check('the keyboard move is announced with its new position', note === `Moved ${second} to position 2 of ${moved.length}`, note);
   check('focus stays on the moved server', (await ev(`document.activeElement?.getAttribute('aria-label') === ${JSON.stringify(second)}`)) === true);
-  await ev(`localStorage.removeItem('dissent-mock-rail-order')`);
+  await send('Storage.clearDataForOrigin', { origin: BASE, storageTypes: 'local_storage' });
   await send('Page.navigate', { url: `${BASE}/` });
   await sleep(2200);
 }
@@ -3080,13 +3090,24 @@ const alertCount = async () => (await ev(`(window.__mockAlertLog ?? []).length`)
 // The mock's owner of Riverside Makers, who posts in it: its id is the name's base32 bytes, as the mock makes them.
 const GRACE = base32Encode(new TextEncoder().encode('k3f9q2xagrace')).padEnd(52, 'a').slice(0, 52);
 
-// An owned server, for the owner's menu.
+// An owned server, for the owner's menu. The shell can take longer to hydrate on
+// slower Windows CI runners, so wait for each UI prerequisite instead of dereferencing
+// a missing element after a fixed 800 ms delay.
+const waitFor = async (expression, label, attempts = 40) => {
+  for (let i = 0; i < attempts; i++) {
+    if (await ev(expression)) return true;
+    await sleep(250);
+  }
+  throw new Error(`Timed out waiting for ${label}`);
+};
+await waitFor(`!!document.querySelector('button[aria-label="Create or join a server"]')`, 'Create or join a server button');
 await ev(`document.querySelector('button[aria-label="Create or join a server"]').click()`);
-await sleep(500);
+await waitFor(`!!document.querySelector('[role="dialog"] input[aria-label="Server Name"]')`, 'server name input');
 await ev(`(() => { const f = document.querySelector('[role="dialog"] input[aria-label="Server Name"]'); f.focus(); f.select(); })()`);
 await send('Input.insertText', { text: 'Prefs test' });
+await waitFor(`!![...document.querySelectorAll('[role="dialog"] button:not([role="tab"])')].find((b) => b.textContent.trim() === 'Create')`, 'Create server button');
 await ev(`[...document.querySelectorAll('[role="dialog"] button:not([role="tab"])')].find((b) => b.textContent.trim() === 'Create').click()`);
-await sleep(1200);
+await waitFor(`!!document.querySelector('button[aria-label="Prefs test"]')`, 'new server rail button');
 await openRailMenu('Prefs test');
 await sleep(400);
 const ownerItems = await menuNames();

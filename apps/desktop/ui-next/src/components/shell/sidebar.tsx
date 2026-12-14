@@ -2,8 +2,9 @@
 // channels and categories (channel-tree.tsx), with the people in each voice channel. Controls whose views are not ported yet are shown disabled.
 // Ported from the old UI's views/sidebar.js.
 import { useLayoutEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
-import { ArrowUpDown, Bookmark, BellOff, ChevronDown, FolderOpen, Radio, Link as LinkIcon, Pin, Plus, UserPlus, Users } from 'lucide-react';
+import { ArrowUpDown, Bookmark, BellOff, ChevronDown, FolderOpen, Radio, Link as LinkIcon, Pin, Plus, Search, UserPlus, Users } from 'lucide-react';
 import { ChannelTree } from '@/components/shell/channel-tree';
+import { OwlMark } from '@/components/owl-mark';
 import { rowClass, SectionHead, UnreadDot } from '@/components/shell/sidebar-rows';
 import { openInviteDialog, openContactDialog } from '@/components/dialogs/invite-dialogs';
 import { setSwitcherOpen } from '@/components/dialogs/quick-switcher';
@@ -73,15 +74,27 @@ function QuickLink({
 
 function HomeTop() {
   return (
-    <div className="flex h-14 shrink-0 items-center px-s-2 shadow-[inset_0_-1px_0_var(--border)]">
+    <div className="flex shrink-0 flex-col gap-s-3 border-b border-border px-s-3 py-s-3">
+      <div className="flex min-w-0 items-center gap-s-2">
+        <span className="grid size-9 shrink-0 place-items-center rounded-lg border border-accent/30 bg-accent/10 text-accent">
+          <OwlMark className="size-6" />
+        </span>
+        <span className="flex min-w-0 flex-col leading-none">
+          <span className="truncate text-sm font-black tracking-[0.16em] text-text-strong">VEXRUST</span>
+          <span className="mt-1 truncate text-[9px] font-semibold tracking-[0.2em] text-muted-foreground">COMMUNITY NETWORK</span>
+        </span>
+        <span className="ml-auto rounded border border-border px-1.5 py-1 text-[9px] font-bold tracking-wider text-muted-foreground">LIVE</span>
+      </div>
       <button
         type="button"
         aria-label="Find or start a conversation"
         aria-keyshortcuts="Control+K Meta+K"
         onClick={() => setSwitcherOpen(true)}
-        className="flex h-10 w-full items-center justify-center truncate rounded-lg border border-border bg-rail px-s-2 text-sm font-medium text-muted-foreground hover:text-text"
+        className="group flex h-10 w-full items-center gap-s-2 rounded-lg border border-border bg-rail px-s-3 text-left text-sm text-muted-foreground transition-colors hover:border-accent/50 hover:bg-hover hover:text-text"
       >
-        Find or start a conversation
+        <Search className="size-4 shrink-0" aria-hidden="true" />
+        <span className="min-w-0 flex-1 truncate">Find or start a conversation</span>
+        <kbd className="rounded border border-border bg-panel px-1.5 py-0.5 text-[10px] font-semibold tracking-wide text-faint group-hover:text-muted-foreground">CTRL K</kbd>
       </button>
     </div>
   );

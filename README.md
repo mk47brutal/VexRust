@@ -1,39 +1,33 @@
 <p align="center">
-  <img src="assets/icon/app_icon.svg" alt="Dissent logo" width="140">
+  <img src="assets/icon/app_icon.svg" alt="VEXRUST logo" width="140">
 </p>
 
-<h1 align="center">Dissent</h1>
+<h1 align="center">VEXRUST</h1>
 
 <p align="center"><strong>A place to talk with your communities that no company owns and nobody can switch off.</strong></p>
 
 <p align="center">
-  <a href="https://github.com/Kaakati/dissent/releases/latest"><img src="https://img.shields.io/github/v/release/Kaakati/dissent?label=release" alt="Latest release"></a>
-  <a href="https://github.com/Kaakati/dissent/actions/workflows/release.yml"><img src="https://github.com/Kaakati/dissent/actions/workflows/release.yml/badge.svg" alt="Release workflow status"></a>
+  <a href="https://github.com/mk47brutal/VexRust/releases/latest"><img src="https://img.shields.io/github/v/release/Kaakati/dissent?label=release" alt="Latest release"></a>
+  <a href="https://github.com/mk47brutal/VexRust/actions/workflows/release.yml"><img src="https://github.com/Kaakati/dissent/actions/workflows/release.yml/badge.svg" alt="Release workflow status"></a>
   <a href="#license"><img src="https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue" alt="License: MIT OR Apache-2.0"></a>
 </p>
 
-<p align="center">
+Have the app? Ask a VEXRUST community member for a current invite link and open it with the app. Existing `dissent://` invite links remain compatible.
 
-[![Join on Dissent][join-badge]][join]
-
-Have the app? Open **Join server** and paste this link: `dissent://invite/dss1pwq48a5vtxxfqgp8q23ztvvyx4wcnc7qewvpf7z3zex00sg66dnq0hf6cs.cmyq6evdjk6kl64a73qtdvqdkxhl646nu2mp3gggjhsxjbc56giq.0.gl4mkxwx4mqhyhjqhakel2j47u`
-
-</p>
-
-Dissent is a free, open-source chat app in the spirit of Discord: servers, text and voice channels, direct and group messages, voice and video calls, screen sharing and file sharing. It has no central server. Communities live on the devices of the people in them, and the app connects those people directly, end-to-end encrypted.
+VEXRUST is a free, open-source community chat app in the spirit of Discord: servers, text and voice channels, direct and group messages, voice and video calls, screen sharing and file sharing. It has no central server. Communities live on the devices of the people in them, and the app connects those people directly, end-to-end encrypted.
 
 It is written in Rust, with a desktop app built on [Tauri 2](https://tauri.app) and a React interface.
 
 <p align="center">
-  <img src="docs/screenshots/server-channels.png" alt="Dissent desktop app: a server with its channel list, the #general channel and a member's profile card" width="900">
+  <img src="docs/screenshots/server-channels.png" alt="VEXRUST desktop app: a server with its channel list, the #general channel and a member's profile card" width="900">
 </p>
 
 > [!IMPORTANT]
-> **Dissent is early-stage software and has not had a security audit.** Servers, encrypted chat, direct messages, calls and file sharing work today between people who run it, but please don't rely on it yet for anything sensitive. See [Security model](#security-model) and [Known limits](#known-limits).
+> **VEXRUST is early-stage software and has not had a security audit.** Servers, encrypted chat, direct messages, calls and file sharing work today between people who run it, but please don't rely on it yet for anything sensitive. See [Security model](#security-model) and [Known limits](#known-limits).
 
 ## Contents
 
-- [Why Dissent](#why-dissent)
+- [Why VEXRUST](#why-vexrust)
 - [How it works](#how-it-works)
 - [Features](#features)
 - [Security model](#security-model)
@@ -47,11 +41,11 @@ It is written in Rust, with a desktop app built on [Tauri 2](https://tauri.app) 
 - [License](#license)
 - [Acknowledgements](#acknowledgements)
 
-## Why Dissent
+## Why VEXRUST
 
 Most chat apps route every message through one company's servers. That company can read, lose or delete your conversations, decides the rules, can ban you or your whole community, and can shut down, change its terms or be blocked in your country.
 
-Dissent starts from a different premise: **the people in a community keep it running.** No one rents a server and no one is in charge of the whole network. If one person goes offline, everyone else keeps talking.
+VEXRUST starts from a different premise: **the people in a community keep it running.** No one rents a server and no one is in charge of the whole network. If one person goes offline, everyone else keeps talking.
 
 ## How it works
 
@@ -67,7 +61,7 @@ Dissent starts from a different premise: **the people in a community keep it run
 
 **Invites are links.** An invite link can be shared any way you like, and proves the server it points to is genuine.
 
-Out of the box, Dissent also uses number0's public relays and number0's address lookup to find devices faster. Both are optional: you can run on your own relays and switch the lookup off in Settings › Network.
+Out of the box, VEXRUST also uses number0's public relays and number0's address lookup to find devices faster. Both are optional: you can run on your own relays and switch the lookup off in Settings › Network.
 
 ## Features
 
@@ -133,7 +127,7 @@ Everything listed here is in the app today. There is no paid tier.
 - Your identity, messages and other profile data are sealed on disk under a key held in the OS credential store.
 - Hide my IP address (Settings › Network), in two strengths:
   - **Hide behind relays:** the app binds no IP socket and every connection goes through a relay, so the people you talk to only ever see the relay's address. Everything that would show your IP to strangers is off too: the Mainline DHT, local network discovery, number0's DNS lookup, router port mapping (UPnP, PCP, NAT-PMP), link previews and automatic update checks. Every web request and host name lookup the app makes goes through one policy that follows this setting.
-  - **Hide through Tor:** everything also goes through Tor, so relays see a Tor exit rather than you. By default it's the Tor built into Dissent (arti, the Tor Project's Rust Tor, which starts with the app and needs no install); or choose your own Tor (the Tor service, or Tor Browser while it's open). It fails closed: if Tor stops, Dissent goes offline instead of connecting directly. It is slow; voice may lag and video isn't practical. The Tor network stops accepting old versions of the built-in Tor, so an outdated Dissent shows "Tor stopped: update Dissent" and stays offline until you update.
+  - **Hide through Tor:** everything also goes through Tor, so relays see a Tor exit rather than you. By default it's the Tor built into VEXRUST (arti, the Tor Project's Rust Tor, which starts with the app and needs no install); or choose your own Tor (the Tor service, or Tor Browser while it's open). It fails closed: if Tor stops, VEXRUST goes offline instead of connecting directly. It is slow; voice may lag and video isn't practical. The Tor network stops accepting old versions of the built-in Tor, so an outdated VEXRUST shows "Tor stopped: update VEXRUST" and stays offline until you update.
 - Inbound connection limits, and a connection gate that refuses banned and revoked devices on every protocol (see [Security model](#security-model)).
 - The webview's own right-click menu (Back, Reload, Print, Inspect) is disabled outside text fields, and the window never navigates away or opens windows by itself.
 - Invisible mode, notification previews that hide message text by default, and opt-in public DNS lookups for website-verified handles.
@@ -182,27 +176,27 @@ Download the latest version from the [releases page](https://github.com/Kaakati/
 | Linux (x64) | `_amd64.AppImage`, `_amd64.deb` or `.x86_64.rpm` |
 
 - **Linux** builds need Ubuntu 24.04 or newer, or another distribution of the same age (glibc 2.39, PipeWire 1.0). On older systems, build from source.
-- **The installers are not code-signed** with an Apple or Microsoft certificate, so Windows SmartScreen and macOS Gatekeeper warn on first launch. On Windows choose *More info › Run anyway*. On macOS, right-click the app and choose *Open*, or remove the quarantine flag with `xattr -dr com.apple.quarantine /Applications/Dissent.app`.
-- **Updates** are offered inside the app and verified against Dissent's update signing key. The portable build is updated by unpacking the new zip over the old folder.
+- **The installers are not code-signed** with an Apple or Microsoft certificate, so Windows SmartScreen and macOS Gatekeeper warn on first launch. On Windows choose *More info › Run anyway*. On macOS, right-click the app and choose *Open*, or remove the quarantine flag with `xattr -dr com.apple.quarantine /Applications/VEXRUST.app`.
+- **Updates** are offered inside the app and verified against VEXRUST's update signing key. The portable build is updated by unpacking the new zip over the old folder.
 
 ### First launch
 
 1. Read and accept the [disclaimer](DISCLAIMER.md). The app shows it on first start and again whenever it changes.
-2. Dissent creates your identity. **Write down the 24-word recovery phrase** and keep it somewhere safe; nobody else holds a copy.
+2. VEXRUST creates your identity. **Write down the 24-word recovery phrase** and keep it somewhere safe; nobody else holds a copy.
 3. Join a server from an invite link, create your own, or add a friend by their address or contact link.
-4. On Windows, allow Dissent through the firewall when asked, so friends can reach you directly rather than only through a relay.
+4. On Windows, allow VEXRUST through the firewall when asked, so friends can reach you directly rather than only through a relay.
 
 ### Portable mode (Windows)
 
-Unzip the portable build anywhere, for example on a USB stick, and run `Dissent.exe`. Data stays in a `DissentData` folder beside it, protected by a passphrase you choose. On first run you can use this computer's installed profile, link the stick as a new device (recommended), copy your profile, or start fresh.
+Unzip the portable build anywhere, for example on a USB stick, and run `VEXRUST.exe`. Data stays in a `VEXRUSTData` folder beside it, protected by a passphrase you choose. On first run you can use this computer's installed profile, link the stick as a new device (recommended), copy your profile, or start fresh.
 
 ### Disclaimer
 
-Dissent is peer-to-peer software. Nobody owns, runs or moderates the network it forms, and the developers have no access to, or control over, what people share on it. Read the full [Disclaimer and Limitation of Liability](DISCLAIMER.md) before using Dissent.
+VEXRUST is peer-to-peer software. Nobody owns, runs or moderates the network it forms, and the developers have no access to, or control over, what people share on it. Read the full [Disclaimer and Limitation of Liability](DISCLAIMER.md) before using VEXRUST.
 
 ## Optional helpers anyone can run
 
-Dissent works with no servers at all. These optional programs make it better, and are published for Windows, macOS and Linux in the `dissent-tools` archive on each release.
+VEXRUST works with no servers at all. These optional programs make it better, and are published for Windows, macOS and Linux in the `dissent-tools` archive on each release.
 
 | Tool | What it does | Guide |
 |---|---|---|
@@ -281,7 +275,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the full testing guide.
 
 ## Architecture
 
-Dissent is a Cargo workspace. The crates never depend on Tauri; the desktop app is a thin layer over `dissent-core`.
+VEXRUST is a Cargo workspace. The crates never depend on Tauri; the desktop app is a thin layer over `dissent-core`.
 
 | Path | Purpose |
 |---|---|
@@ -311,7 +305,7 @@ Design documents:
 
 ## Project status
 
-Dissent is early-stage and changes quickly: every change merged to `main` that passes the test suite ships as a new patch release. It is usable day to day between people who run it, but expect rough edges, on-disk and wire formats that are still evolving (older versions are kept able to read newer data where possible), and features that older clients don't show until they update.
+VEXRUST is early-stage and changes quickly: every change merged to `main` that passes the test suite ships as a new patch release. It is usable day to day between people who run it, but expect rough edges, on-disk and wire formats that are still evolving (older versions are kept able to read newer data where possible), and features that older clients don't show until they update.
 
 Planned next, roughly in order: recovering split encryption groups; retiring old clients so every server gets secret rotation on leave; closing the remaining privacy gaps in the threat model; measuring direct connections across real home and mobile networks; mobile push and a mobile app; and an independent security review.
 
@@ -325,13 +319,13 @@ Please do **not** open a public issue for security problems. Report them private
 
 ## License
 
-Dissent is dual-licensed under the [MIT License](LICENSE-MIT) or the [Apache License 2.0](LICENSE-APACHE), at your option. Unless you state otherwise, any contribution you submit for inclusion is dual-licensed the same way, without additional terms.
+VEXRUST is dual-licensed under the [MIT License](LICENSE-MIT) or the [Apache License 2.0](LICENSE-APACHE), at your option. Unless you state otherwise, any contribution you submit for inclusion is dual-licensed the same way, without additional terms.
 
 Bundled third-party assets: interface icons from [Lucide](https://lucide.dev) (ISC License), the Google Sans Flex typeface (SIL Open Font License, in `apps/desktop/ui-next/public/fonts`), and the [Opus](https://opus-codec.org) codec (BSD license, in `crates/dissent-audio/vendor/libopus`).
 
 ## Acknowledgements
 
-Dissent stands on the work of many open-source projects, including:
+VEXRUST is built on the open-source Dissent project and stands on the work of many open-source projects, including:
 
 - [iroh](https://github.com/n0-computer/iroh), iroh-gossip and iroh-blobs: connections, relays, gossip and content-addressed transfer
 - [pkarr](https://github.com/pubky/pkarr) and the Mainline DHT: decentralized address records
@@ -342,6 +336,4 @@ Dissent stands on the work of many open-source projects, including:
 - [Tauri](https://tauri.app), [React](https://react.dev) and [shadcn/ui](https://ui.shadcn.com): the desktop app
 - The RustCrypto and dalek-cryptography projects, [BLAKE3](https://github.com/BLAKE3-team/BLAKE3) and [postcard](https://github.com/jamesmunns/postcard)
 
-<!-- The join badge's landing page. This is a placeholder until GitHub Pages is enabled for the repository: change this line. -->
-[join]: https://kaakati.github.io/dissent/invite/#dss1pwq48a5vtxxfqgp8q23ztvvyx4wcnc7qewvpf7z3zex00sg66dnq0hf6cs.cmyq6evdjk6kl64a73qtdvqdkxhl646nu2mp3gggjhsxjbc56giq.0.gl4mkxwx4mqhyhjqhakel2j47u
-[join-badge]: assets/badges/join.svg
+
